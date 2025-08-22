@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->send();
         echo "<script>alert('✅ Mensaje enviado correctamente.'); window.location.href='contact.html';</script>";
     } catch (Exception $e) {
-        echo "❌ Error al enviar el mensaje: {$mail->ErrorInfo}";
+        echo "❌ Error catastrofico al enviar el mensaje: {$mail->ErrorInfo}";
     }
 } else {
     echo "Acceso inválido.";

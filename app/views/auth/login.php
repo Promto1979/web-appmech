@@ -92,7 +92,7 @@ $correoGuardado = $_COOKIE['correo_guardado'] ?? '';
             icon: 'error',
             title: 'Oops...',
             text: '<?php echo $error; ?>',
-            confirmButtonColor: '#3085d6'
+            confirmButtonColor: '#2b85daff'
         });
     </script>
     <?php endif; ?>

@@ -38,7 +38,7 @@
                         </form>
 
                         <div class="mt-3 text-center">
-                            <a href="index.php?ruta=login">Volver al inicio </a>
+                            <a href="index.php?ruta=login">Volver al inicio de sesión</a>
                         </div>
                     </div>
                 </div>

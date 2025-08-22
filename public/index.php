@@ -86,6 +86,27 @@ switch ($ruta) {
         $controller->index();
         break;
 
+    case 'servicios':
+        require_once __DIR__ . '/../app/controllers/ServiciosController.php';
+        $controller = new ServiciosController();
+        
+        $accion = $_GET['accion'] ?? 'index';
+        $id = $_GET['id'] ?? null;
+        
+        if ($accion === 'crear') {
+            $controller->crear();
+        } elseif ($accion === 'editar' && $id) {
+            $controller->editar($id);
+        } elseif ($accion === 'eliminar' && $id) {
+            $controller->eliminar($id);
+        } else {
+            $controller->index();
+        }
+        break;
+        
+        
+        
+
     /* ================================
        ❌ ERROR 404
     ================================= */

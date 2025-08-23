@@ -86,23 +86,44 @@ switch ($ruta) {
         $controller->index();
         break;
 
-    case 'servicios':
-        require_once __DIR__ . '/../app/controllers/ServiciosController.php';
-        $controller = new ServiciosController();
-        
-        $accion = $_GET['accion'] ?? 'index';
-        $id = $_GET['id'] ?? null;
-        
-        if ($accion === 'crear') {
+    case 'tipo_servicio':
+        require_once __DIR__ . '/../app/controllers/TipoServiciosController.php';
+        $controller = new TipoServiciosController();
+        if (isset($_GET['accion']) && $_GET['accion'] == 'crear') {
             $controller->crear();
-        } elseif ($accion === 'editar' && $id) {
-            $controller->editar($id);
-        } elseif ($accion === 'eliminar' && $id) {
-            $controller->eliminar($id);
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'guardar') {
+            $controller->guardar();
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'editar') {
+            $controller->editar($_GET['id']);
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'actualizar') {
+            $controller->actualizar();
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'eliminar') {
+            $controller->eliminar($_GET['id']);
         } else {
             $controller->index();
         }
         break;
+        
+    case 'servicios':
+        require_once __DIR__ . '/../app/controllers/ServiciosController.php';
+        $controller = new ServiciosController();
+        if (isset($_GET['accion']) && $_GET['accion'] == 'crear') {
+            $controller->crear();
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'guardar') {
+            $controller->guardar();
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'editar') {
+            $controller->editar($_GET['id']);
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'actualizar') {
+            $controller->actualizar();
+        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'eliminar') {
+            $controller->eliminar($_GET['id']);
+        } else {
+            $controller->index();
+        }
+        break;
+        
+        
+            
         
         
         

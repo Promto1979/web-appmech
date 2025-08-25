@@ -19,7 +19,7 @@ $mapa_modulos = [
     'proveedores' => 'proveedores',
     'empleados' => 'empleados',
     'tablas' => 'tablas',
-    'graficos' => 'graficos',
+    'reportes' => 'reportes',
 ];
 
 $carpeta = $mapa_modulos[$modulo] ?? $modulo;
@@ -119,9 +119,9 @@ $archivo_modulo = __DIR__ . "/modulos/{$carpeta}/index_{$modulo}.php";
                             </div>
                             Gráficos
                         </a>
-                        <a class="nav-link" href="?modulo=tablas">
+                        <a class="nav-link" href="?modulo=reportes">
                             <div class="sb-nav-link-icon"><i class="fas fa-table" style="color: #072e72;"></i></div>
-                            Tablas
+                            Reportes
                         </a>
                     </div>
                 </div>

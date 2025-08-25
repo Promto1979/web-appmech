@@ -1,7 +1,6 @@
 <?php
 require_once('../../includes/db.php');
 require_once('funciones_productos.php');
-include_once('../../includes/navbar.php');
 
 ini_set('display_errors', 1);
 error_reporting(E_ALL);

@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 // Cargar configuración y autoload
 require_once __DIR__ . '/../config/conexion.php';
@@ -25,9 +26,9 @@ switch ($ruta) {
         require_once __DIR__ . '/../app/controllers/AuthController.php';
         $controller = new AuthController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $controller->procesarLogin(); // cuando envía el formulario
+            $controller->procesarLogin();
         } else {
-            $controller->login(); // cuando entra a la página
+            $controller->login();
         }
         break;
 
@@ -37,7 +38,7 @@ switch ($ruta) {
         $controller->logout();
         break;
 
-    case 'recuperar': // Vista recuperar contraseña
+    case 'recuperar':
         require_once __DIR__ . '/../app/controllers/AuthController.php';
         $controller = new AuthController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -47,7 +48,7 @@ switch ($ruta) {
         }
         break;
 
-    case 'reset_password': // Vista para restablecer la contraseña
+    case 'reset_password':
         require_once __DIR__ . '/../app/controllers/AuthController.php';
         $controller = new AuthController();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -63,7 +64,6 @@ switch ($ruta) {
     case 'home':
         require_once __DIR__ . '/../dashboard/index.php';
         break;
-
 
     /* ================================
        📌 MÓDULOS
@@ -86,47 +86,23 @@ switch ($ruta) {
         $controller->index();
         break;
 
-    case 'tipo_servicio':
-        require_once __DIR__ . '/../app/controllers/TipoServiciosController.php';
-        $controller = new TipoServiciosController();
-        if (isset($_GET['accion']) && $_GET['accion'] == 'crear') {
-            $controller->crear();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'guardar') {
-            $controller->guardar();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'editar') {
-            $controller->editar($_GET['id']);
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'actualizar') {
-            $controller->actualizar();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'eliminar') {
-            $controller->eliminar($_GET['id']);
-        } else {
-            $controller->index();
-        }
+    case 'proveedores':
+        require_once __DIR__ . '/../app/controllers/ProveedoresController.php';
+        $controller = new ProveedoresController();
+        $controller->index();
         break;
-        
+
     case 'servicios':
         require_once __DIR__ . '/../app/controllers/ServiciosController.php';
         $controller = new ServiciosController();
-        if (isset($_GET['accion']) && $_GET['accion'] == 'crear') {
-            $controller->crear();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'guardar') {
-            $controller->guardar();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'editar') {
-            $controller->editar($_GET['id']);
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'actualizar') {
-            $controller->actualizar();
-        } elseif (isset($_GET['accion']) && $_GET['accion'] == 'eliminar') {
-            $controller->eliminar($_GET['id']);
-        } else {
-            $controller->index();
-        }
+        $controller->index();
         break;
-        
-        
-            
-        
-        
-        
+
+    case 'vehiculos':   // ✅ NUEVO MODULO
+        require_once __DIR__ . '/../app/controllers/VehiculosController.php';
+        $controller = new VehiculosController();
+        $controller->index();
+        break;
 
     /* ================================
        ❌ ERROR 404
@@ -136,3 +112,4 @@ switch ($ruta) {
         echo "Ruta no encontrada";
         break;
 }
+

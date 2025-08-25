@@ -14,7 +14,7 @@
     <input type="text" name="modelo" class="form-control" value="<?= $vehiculo['modelo'] ?>" required>
   </div>
   <div class="form-group">
-    <label>Año</label>
+    <label>Año</lavel>
     <input type="number" name="anio" class="form-control" value="<?= $vehiculo['anio'] ?>" required>
   </div>
   <div class="form-group">

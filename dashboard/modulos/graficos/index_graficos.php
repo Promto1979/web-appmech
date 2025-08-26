@@ -77,7 +77,7 @@ foreach ($meses as $i => $mesNombre) {
                 labels: <?= json_encode($labels) ?>,
                 datasets: [{
                     label: 'Ventas',
-                    backgroundColor: '#0d6efd',
+                    backgroundColor: '#0d54beff',
                     borderColor: '#0d6efd',
                     data: <?= json_encode($valores) ?>
                 }]

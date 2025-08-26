@@ -14,6 +14,7 @@ $empleados = obtenerEmpleados($pdo);
 <h2 class="mb-4 text-light">Gestión de Empleados</h2>
 
 <div class="mb-3">
+    <a href="exportar_pdf.php" target="_blank" class="btn btn-danger mb-3">📄 Exportar a PDF</a>
     <a href="?modulo=empleados&vista=registrar" class="btn btn-success">+ Nuevo Empleado</a>
     <a href="../index.php" class="btn btn-secondary">← Volver al Panel</a>
 </div>

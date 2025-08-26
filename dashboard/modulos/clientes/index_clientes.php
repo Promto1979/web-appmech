@@ -28,6 +28,7 @@ $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC); // ← Esto faltaba
     <h2 class="mb-4 text-center">Listado de Clientes</h2>
 
     <div class="mb-3 text-end">
+        <a href="exportar_pdf.php" target="_blank" class="btn btn-danger mb-3">📄 Exportar a PDF</a>
         <a href="../../public/index.php" class="btn btn-secondary mb-3">Volver al Panel</a>
         <a href="?modulo=clientes&vista=crear" class="btn btn-secondary mb-3">Agregar Nuevo Cliente</a>
     </div>

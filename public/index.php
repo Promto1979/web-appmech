@@ -22,6 +22,17 @@ switch ($ruta) {
     /* ================================
        🔐 AUTENTICACIÓN
     ================================= */
+    case 'auth':
+        require_once __DIR__ . '/../app/controllers/AuthController.php';
+        $controller = new AuthController();
+        if (isset($_GET['accion']) && $_GET['accion'] === 'procesarLogin') {
+            $controller->procesarLogin();
+        } else {
+            $controller->login();
+        }
+        break;
+    
+    
     case 'login':
         require_once __DIR__ . '/../app/controllers/AuthController.php';
         $controller = new AuthController();

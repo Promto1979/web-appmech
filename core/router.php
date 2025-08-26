@@ -13,7 +13,7 @@ class Router {
     public function resolver() {
         $method = $_SERVER['REQUEST_METHOD'];
         $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $path = str_replace('/proyectomech_mvc', '', $path); // Ajusta si tu proyecto está en subcarpeta
+        $path = str_replace('/proyectomvc_mech', '', $path); // Ajusta si tu proyecto está en subcarpeta
 
         if (isset($this->routes[$method][$path])) {
             list($controllerName, $methodName) = explode('@', $this->routes[$method][$path]);

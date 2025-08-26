@@ -18,7 +18,7 @@ $mapa_modulos = [
     'vehiculos' => 'vehiculos',
     'proveedores' => 'proveedores',
     'empleados' => 'empleados',
-    'tablas' => 'tablas',
+    'graficas' => 'graficas',
     'reportes' => 'reportes',
 ];
 

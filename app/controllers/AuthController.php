@@ -106,7 +106,7 @@ class AuthController
         }
 
         // ✅ Redirigir al dashboard real
-        header("Location: http://localhost/proyectomech_mvc/dashboard/index.php");
+        header("Location: http://localhost/proyectomvc_mech/dashboard/index.php");
         exit;
     }
 

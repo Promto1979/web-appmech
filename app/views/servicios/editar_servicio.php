@@ -57,7 +57,7 @@ $tipos = $conn->query("SELECT * FROM tipo_servicio")->fetchAll(PDO::FETCH_ASSOC)
       </div>
 
       <button type="submit" class="btn btn-success">
-        <i class="fas fa-save"></i> Actualizar
+        <i class="fas fa-save"></i> 
       </button>
       <a href="index.php?ruta=servicios" class="btn btn-secondary">
         <i class="fas fa-arrow-left"></i> Cancelar

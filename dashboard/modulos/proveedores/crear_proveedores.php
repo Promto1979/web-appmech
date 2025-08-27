@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <form method="POST">
         <div class="mb-3">
-            <label for="nombre_prov" class="form-label">Nombre del Proveedor</label>
+            <label for="nombre_proveedor" class="form-label">Nombre del Proveedor</label>
             <input type="text" class="form-control" id="nombre_proveedor" name="nombre_proveedor" required>
         </div>
 

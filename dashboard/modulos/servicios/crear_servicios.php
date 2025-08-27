@@ -1,6 +1,6 @@
 <?php
-include $_SERVER['DOCUMENT_ROOT'] . '/ventas_pro/includes/db.php';
-include_once('../../includes/navbar.php');
+require_once __DIR__ . '/../../../config/config.php';
+
 ?>
 
 <!DOCTYPE html>

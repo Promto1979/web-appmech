@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+require_once __DIR__ . '/../middleware/auth_middleware.php';
+
 // Verifica si el usuario está logueado
 if (!isset($_SESSION['id_usuario'])) {
     header("Location: ../public/login.php");
@@ -50,7 +52,7 @@ $archivo_modulo = __DIR__ . "/modulos/{$carpeta}/index_{$modulo}.php";
         <!-- Contenedor para alinear a la derecha -->
         <div class="d-flex ms-auto me-3">
             <!-- Botón Ir a Página Web -->
-            <a href="../index.html" target="_blank" class="btn btn-outline-light me-3">
+            <a href="../public/web/index.html" target="_blank" class="btn btn-outline-light me-3">
                 <i class="fas fa-globe me-1"></i> Ir a Página Web
             </a>
 
@@ -66,7 +68,7 @@ $archivo_modulo = __DIR__ . "/modulos/{$carpeta}/index_{$modulo}.php";
                     <li>
                         <hr class="dropdown-divider" />
                     </li>
-                    <li><a class="dropdown-item" href="../dashboard/private/login.php">Cerrar Sesión</a></li>
+                    <li><a class="dropdown-item" href="../app/views/auth/login.php">Cerrar Sesión</a></li>
                 </ul>
             </div>
         </div>

@@ -1,5 +1,5 @@
 <?php
-include('../../includes/db.php');
+require_once __DIR__ . '/../../../config/config.php';
 
 if (isset($_GET['id'])) {
     $stmt = $pdo->prepare("DELETE FROM vehiculos WHERE id_vehiculo = :id");

@@ -1,6 +1,6 @@
 <?php
 ob_start(); // Inicia el buffer de salida
-
+require_once __DIR__ . '/../../../config/config.php';
 require_once(__DIR__ . "/../../../conexion.php");
 $mensaje = '';
 

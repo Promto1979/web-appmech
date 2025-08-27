@@ -1,4 +1,6 @@
 <?php
+<?php
+require_once __DIR__ . '/../../../config/config.php';
 require_once '../../../app/controllers/EmpleadosController.php';
 
 use App\Controllers\EmpleadosController;

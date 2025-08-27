@@ -1,6 +1,5 @@
 <?php
-include('../../includes/db.php');
-include_once('../../includes/navbar.php');
+require_once __DIR__ . '/../../../config/config.php';
 
 // Cargar datos actuales
 $id = $_GET['id'] ?? null;

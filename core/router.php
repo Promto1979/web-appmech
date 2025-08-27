@@ -1,34 +1,32 @@
 <?php
-class Router {
-    private $routes = [];
+class Router
+{
+    public function resolver()
+    {
+        // Detectar parámetros GET
+        $ruta   = $_GET['ruta']   ?? 'auth';
+        $accion = $_GET['accion'] ?? 'login';
 
-    public function get($path, $handler) {
-        $this->routes['GET'][$path] = $handler;
-    }
+        // Armar nombre del controlador
+        $controllerName = ucfirst($ruta) . 'Controller';
+        $controllerFile = __DIR__ . '/../app/controllers/' . $controllerName . '.php';
 
-    public function post($path, $handler) {
-        $this->routes['POST'][$path] = $handler;
-    }
+        if (file_exists($controllerFile)) {
+            require_once $controllerFile;
+            $controller = new $controllerName();
 
-    public function resolver() {
-        $method = $_SERVER['REQUEST_METHOD'];
-        $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-        $path = str_replace('/proyectomvc_mech', '', $path); // Ajusta si tu proyecto está en subcarpeta
-
-        if (isset($this->routes[$method][$path])) {
-            list($controllerName, $methodName) = explode('@', $this->routes[$method][$path]);
-
-            $controllerFile = __DIR__ . '/../app/controllers/' . $controllerName . '.php';
-            if (file_exists($controllerFile)) {
-                require_once $controllerFile;
-                $controller = new $controllerName();
-                if (method_exists($controller, $methodName)) {
-                    return $controller->$methodName();
-                }
+            // Verificar que el método exista
+            if (method_exists($controller, $accion)) {
+                return $controller->$accion();
+            } else {
+                http_response_code(404);
+                echo "Método <b>$accion</b> no encontrado en $controllerName";
+                return;
             }
         }
 
         http_response_code(404);
-        echo "Página no encontrada";
+        echo "Controlador <b>$controllerName</b> no encontrado";
     }
 }
+

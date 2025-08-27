@@ -1,7 +1,6 @@
 <?php
-require_once('../../includes/db.php');
-include_once('../../includes/navbar.php');
-
+<?php
+require_once __DIR__ . '/../../../config/config.php';
 
 // Obtener datos del cliente
 $id = $_GET['id'];

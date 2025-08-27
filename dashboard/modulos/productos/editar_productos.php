@@ -1,7 +1,7 @@
 <?php
 // Conexión a la base de datos
-require_once('../../includes/db.php');
-include_once('../../includes/navbar.php');
+<?php
+require_once __DIR__ . '/../../../config/config.php';
 
 if (!isset($_GET['id'])) {
     die("Error: ID de producto no proporcionado.");

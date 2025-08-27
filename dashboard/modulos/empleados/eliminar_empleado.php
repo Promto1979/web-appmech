@@ -1,5 +1,5 @@
 <?php
-require_once('../includes/db.php');
+require_once __DIR__ . '/../../../config/config.php';
 
 // Verificamos que el id haya sido pasado correctamente
 if (isset($_GET['id'])) {

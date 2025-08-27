@@ -26,9 +26,10 @@ $servicios = obtenerServicios($pdo);
     <h2 class="text-center mb-4">Listado de Servicios</h2>
 
     <!-- Acciones superiores -->
+    <!-- Acciones superiores -->
     <div class="d-flex gap-2 mb-3">
         <a href="crear_servicio.php" class="btn btn-success">Nuevo Servicio</a>
-        <!-- Volver al panel -->
+    <!-- Volver al panel -->
         <a href="../../../public/index.php" class="btn btn-secondary">Volver al Panel</a>
     </div>
 

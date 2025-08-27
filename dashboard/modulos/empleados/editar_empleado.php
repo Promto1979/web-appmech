@@ -1,6 +1,6 @@
 <?php
-require_once('../../includes/db.php');
-include_once('../../includes/navbar.php');
+require_once __DIR__ . '/../../../config/config.php';
+
 
 
 // Si se recibe un id por GET, cargamos el empleado correspondiente

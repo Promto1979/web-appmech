@@ -25,8 +25,7 @@ class AuthController
     }
 
 
-    public function mostrarRecuperar(): void
-    {
+    public function mostrarRecuperar(): void {
         require __DIR__ . '/../views/auth/recuperar.php';
     }
 
@@ -59,10 +58,17 @@ class AuthController
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
+
+    // Cerrar sesión y borrar cookies
+        session_unset();
         session_destroy();
-        header("Location: index.php?ruta=login");
+        setcookie("correo_guardado", "", time() - 3600, "/");
+
+    // Redirigir directamente al login en public
+        header("Location: http://localhost/proyectomvc_mech/public/index.php?ruta=login");
         exit;
     }
+
 
     /* ========= ACCIONES ========= */
 
@@ -135,7 +141,7 @@ class AuthController
         $up->bindParam(':c', $correo, PDO::PARAM_STR);
         $up->execute();
 
-        $link = "http://localhost/proyectomech_mvc/public/index.php?ruta=reset_password&token={$token}";
+        $link = "http://localhost/proyectomvc_mech/public/index.php?ruta=auth&accion=mostrarReset&token={$token}";
 
         $mail = new PHPMailer(true);
         try {

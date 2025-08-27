@@ -1,6 +1,6 @@
 <?php
-// Incluir la conexión a la base de datos
-include('../includes/db.php');
+require_once __DIR__ . '/../../../config/config.php';
+
 
 // Verificar que se ha pasado el ID del servicio
 if (isset($_GET['id'])) {

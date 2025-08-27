@@ -1,6 +1,5 @@
 <?php
-include('../../includes/db.php');
-include_once('../../includes/navbar.php');
+require_once __DIR__ . '/../../../config/config.php';
 
 // Cargar clientes
 $clientes = $pdo->query("SELECT id_cliente, nombre_cliente FROM clientes")->fetchAll(PDO::FETCH_ASSOC);

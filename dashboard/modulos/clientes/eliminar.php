@@ -1,5 +1,6 @@
 <?php
-require_once('../../includes/db.php');
+<?php
+require_once __DIR__ . '/../../../config/config.php';
 
 if (isset($_GET['id'])) {
     $id = $_GET['id'];

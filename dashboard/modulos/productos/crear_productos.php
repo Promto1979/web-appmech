@@ -1,7 +1,6 @@
 <?php
-require_once('../../includes/db.php');
-include_once('../../includes/navbar.php');
-
+<?php
+require_once __DIR__ . '/../../../config/config.php';
 
 // Obtener estados desde la base de datos
 $stmt_estados = $pdo->query("SELECT id_estado, descripcion_estado FROM estado_obj");

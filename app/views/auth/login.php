@@ -17,19 +17,19 @@ $correoGuardado = $_COOKIE['correo_guardado'] ?? '';
 </head>
 
 <body class="bg-primary">
-    <main>
+    <main class="pb-5"><!-- 🔹 Agrego padding-bottom para no tapar contenido con el footer -->
         <div class="container mt-5">
             <div class="row justify-content-center">
                 <div class="col-lg-5">
                     <div class="card shadow-lg border-0 rounded-lg mt-5">
                         <div class="card-header text-center">
                             <!-- ✅ Logo de la empresa -->
-                            <img src="../assets/images/logo.png" alt="Logo Mechanix" width="120" class="mb-3">
+                            <img src="../../public/assets/images/logo.png" alt="Logo Mechanix" width="120" class="mb-3">
                             <h3 class="font-weight-light my-4">Inicio de Sesión</h3>
                         </div>  
                         <div class="card-body">
                             <!-- 🔹 Importante: El action apunta al controlador -->
-                            <form method="POST" action="index.php?ruta=auth&accion=procesarLogin">
+                            <form method="POST" action="/proyectomvc_mech/public/index.php?ruta=auth&accion=procesarLogin">
                                 <div class="form-group mb-3">
                                     <label class="small mb-1" for="inputEmail">Correo</label>
                                     <input class="form-control py-2" 
@@ -57,9 +57,9 @@ $correoGuardado = $_COOKIE['correo_guardado'] ?? '';
                                     <label class="form-check-label" for="inputRemember">Recordar correo</label>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-                                    <a class="small" href="index.php?ruta=recuperar">
-                                        ¿Olvidaste tu contraseña?
-                                    </a>
+                                <a class="small" href="../../app/views/auth/recuperar.php">
+                                    ¿Olvidaste tu contraseña?
+                                </a>
                                     <button class="btn btn-light text-primary fw-bold" type="submit">Ingresar</button>
                                 </div>
                             </form>
@@ -70,8 +70,8 @@ $correoGuardado = $_COOKIE['correo_guardado'] ?? '';
         </div>
     </main>
 
-    <!-- 🔹 Footer siempre al final -->
-    <footer class="py-4 bg-light mt-auto">
+    <!-- 🔹 Footer fijo flotante -->
+    <footer class="py-3 bg-light fixed-bottom">
         <div class="container-fluid px-4">
             <div class="d-flex align-items-center justify-content-between small">
                 <div class="text-muted">Copyright &copy; www.mechanix.co</div>

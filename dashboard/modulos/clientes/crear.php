@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         </div>
 
                         <div class="mb-3">
-                            <label for="telefono_cliente" class="form-label"></label>
+                            <label for="telefono_cliente" class="form-label">Teléfono</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-phone"></i></span>
                                 <input type="text" name="telefono_cliente" id="telefono_cliente" class="form-control" placeholder="Ej: 555-1234567" required>

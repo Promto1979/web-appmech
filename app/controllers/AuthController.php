@@ -86,7 +86,7 @@ class AuthController
         }
 
         $conn = Conexion::Conectar();
-        $stmt = $conn->prepare("SELECT id_usuario, correo, contraseña, rol FROM usuarios WHERE correo = :c");
+        $stmt = $conn->prepare("SELECT id_usuario, correo, password, rol FROM usuarios WHERE correo = :c");
         $stmt->bindParam(':c', $correo, PDO::PARAM_STR);
         $stmt->execute();
 
@@ -202,7 +202,7 @@ class AuthController
         }
 
         $hash = password_hash($password, PASSWORD_BCRYPT);
-        $up = $conn->prepare("UPDATE usuarios SET contraseña=:p, token_reset=NULL, expira_reset=NULL WHERE id_usuario=:id");
+        $up = $conn->prepare("UPDATE usuarios SET password=:p, token_reset=NULL, expira_reset=NULL WHERE id_usuario=:id");
         $up->bindParam(':p', $hash, PDO::PARAM_STR);
         $up->bindParam(':id', $u['id_usuario'], PDO::PARAM_INT);
         $up->execute();

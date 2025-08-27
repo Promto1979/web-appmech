@@ -1,5 +1,5 @@
 <?php include 'app/views/layout/header.php'; ?>
-<h2></h2>
+<h2>Editar Cliente</h2>
 <form method="post" action="?controller=clientes&action=actualizar">
   <input type="hidden" name="id_cliente" value="<?= $datos['id_cliente'] ?>">
   <label>Nombre:</label><input type="text" name="nombre" value="<?= $datos['nombre'] ?>" required><br>

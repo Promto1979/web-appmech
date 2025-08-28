@@ -92,7 +92,7 @@ $archivo_modulo = __DIR__ . "/modulos/{$carpeta}/index_{$modulo}.php";
                         </a>
                         <a class="nav-link" href="?modulo=servicios">
                             <div class="sb-nav-link-icon"><i class="fa-solid fa-screwdriver-wrench"
-                                    style="color: #072e72;"></i></div>
+                                    style="color: #071e46ff;"></i></div>
                             Servicios
                         </a>
                         <a class="nav-link" href="?modulo=clientes">

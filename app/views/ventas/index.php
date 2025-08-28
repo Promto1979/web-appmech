@@ -4,7 +4,7 @@
     <title>Ventas</title>
     <style>
         table { border-collapse: collapse; width: 100%; }
-        th, td { padding: 8px; border: 1px solid #a56868ff; }
+        th, td { padding: 8px; border: 1px solid #ccc; }
     </style>
 </head>
 <body>

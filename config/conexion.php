@@ -4,10 +4,14 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // === CONFIGURACIÓN DE BASE DE DATOS ===
-define("DB_HOST", "sql201.infinityfree.com");
-define("DB_NAME", "if0_39803439_mechanix_db");
-define("DB_USER", "if0_39803439");
-define("DB_PASS", "Mechanix2025");
+//Variables de produccion
+//define("DB_HOST", "sql201.infinityfree.com");
+//define("DB_NAME", "if0_39803439_mechanix_db");
+//define("DB_USER", "if0_39803439");
+//define("DB_PASS", "Mechanix2025");
+
+
+
 
 // === CONEXIÓN A BD ===
 try {

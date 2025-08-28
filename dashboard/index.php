@@ -88,7 +88,7 @@ $archivo_modulo = __DIR__ . "/modulos/{$carpeta}/index_{$modulo}.php";
                         <a class="nav-link" href="?modulo=ventas">
                             <div class="sb-nav-link-icon"><i class="fa-solid fa-cash-register"
                                     style="color: #072e72;"></i></div>
-                            
+                            Ventas
                         </a>
                         <a class="nav-link" href="?modulo=servicios">
                             <div class="sb-nav-link-icon"><i class="fa-solid fa-screwdriver-wrench"

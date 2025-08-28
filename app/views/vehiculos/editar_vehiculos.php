@@ -22,7 +22,7 @@
     <input type="text" name="tipo_vehiculo" class="form-control" value="<?= $vehiculo['tipo_vehiculo'] ?>" required>
   </div>
   <div class="form-group">
-    <label>Propietario</label>
+    <label></label>
     <select name="id_cliente" class="form-control">
       <?php
       $clientes = $this->vehiculo->db->query("SELECT id_cliente, nombre_cliente FROM clientes")->fetchAll(PDO::FETCH_ASSOC);

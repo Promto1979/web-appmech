@@ -103,7 +103,7 @@ switch ($ruta) {
         $controller->index();
         break;
 
-    case 'servicios':
+    case '':
         require_once __DIR__ . '/../app/controllers/ServiciosController.php';
         $controller = new ServiciosController();
         $controller->index();

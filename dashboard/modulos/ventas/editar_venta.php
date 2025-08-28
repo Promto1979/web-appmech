@@ -29,7 +29,7 @@ if (isset($_GET['id'])) {
 
 
     if (!$venta) {
-        die("");
+        die("La venta no fue encontrada.");
     }
 } else {
     die("ID de venta no proporcionado.");

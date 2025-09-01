@@ -46,7 +46,7 @@
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
                                     <a class="small" href="../../app/views/auth/recuperar.php">
-                                        ¿Olvidaste tu contraseña?
+                                        
                                     </a>
                                     <button class="btn btn-light text-primary fw-bold" type="submit">Ingresar</button>
                                 </div>

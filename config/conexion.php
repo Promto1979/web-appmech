@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         if ($user) {
             // Contraseña con password_hash()
-            if (password_verify($clave, $user["password"])) {
+            if (password_verify($clave, $user[""])) {
                 session_start();
                 $_SESSION["usuario_id"] = $user["id_usuario"];
                 $_SESSION["correo"] = $user["correo"];

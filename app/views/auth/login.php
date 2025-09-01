@@ -29,7 +29,7 @@
                                         required>
                                 </div>
                                 <div class="form-group mb-3">
-                                    <label class="small mb-1" for="inputPassword">Contraseña</label>
+                                    <label class="small mb-1" for="inputPassword"></label>
                                     <input class="form-control py-2" 
                                         id="inputPassword" 
                                         name="password" 

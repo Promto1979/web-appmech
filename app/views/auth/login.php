@@ -24,7 +24,9 @@
                                         id="inputEmail" 
                                         name="correo" 
                                         type="email"
-                                        
+                                        placeholder="Ingrese su correo" 
+                                        value="<?php echo htmlspecialchars($correoGuardado); ?>" 
+                                        required>
                                 </div>
                                 <div class="form-group mb-3">
                                     <label class="small mb-1" for="inputPassword">Contraseña</label>

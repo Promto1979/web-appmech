@@ -1,220 +1,151 @@
 <?php
-// app/controllers/AuthController.php
-
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require_once __DIR__ . '/../../libs/vendor/autoload.php';
-require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../core/BaseController.php';
+require_once __DIR__ . '/../../conexion.php';
+// config.php se carga desde el index.php principal.
 
-class AuthController
-{
-    /* ========= VISTAS ========= */
+// Cargar el autoloader de Composer para PHPMailer
+require_once __DIR__ . '/../../vendor/autoload.php';
 
-    public function login(): void
+class AuthController extends BaseController {
+
+    /**
+     * Muestra la página/formulario de login.
+     */
+    public function showLogin(): void
+    {
+        // Pasa a la vista la cookie del correo recordado, si existe.
+        $this->render('auth/login', [
+            'correoGuardado' => $_COOKIE['correo_guardado'] ?? ''
+        ], 'none'); // Usamos 'none' para que no use el layout del dashboard.
+    }
+
+    /**
+     * Procesa los datos del formulario de login.
+     */
+    public function processLogin(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
 
-        // Recuperar cookie para el campo de correo en el login
-        $correoGuardado = $_COOKIE['correo_guardado'] ?? '';
+        $correo = trim($_POST['correo'] ?? '');
+        $password = trim($_POST['password'] ?? '');
 
-        // Pasar la variable a la vista
-        require __DIR__ . '/../views/auth/login.php';
-    }
-
-
-    public function mostrarRecuperar(): void {
-        require __DIR__ . '/../views/auth/recuperar.php';
-    }
-
-    public function mostrarReset(): void
-    {
-        $token = $_GET['token'] ?? '';
-        if ($token === '') {
-            $this->flashAndGo('Token inválido', 'recuperar');
-        }
-
-        $conn = Conexion::Conectar();
-        $stmt = $conn->prepare("SELECT expira_reset FROM usuarios WHERE token_reset = :t");
-        $stmt->bindParam(':t', $token, PDO::PARAM_STR);
+        try {
+            $conn = Conexion::Conectar();
+            $sql = "SELECT u.id_usuario, u.correo, u.contraseña, u.rol, 
+                       e.nombre_empleado, e.apellido_empleado
+                FROM usuarios u
+                LEFT JOIN empleados e ON u.id_usuario = e.id_usuario
+                WHERE u.correo = :correo";
+        
+        $stmt = $conn->prepare($sql);
+        $stmt->bindParam(':correo', $correo, PDO::PARAM_STR);
         $stmt->execute();
+        $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($stmt->rowCount() !== 1) {
-            $this->flashAndGo('Token inválido', 'recuperar');
+        if (!$usuario || !password_verify($password, $usuario['contraseña'])) {
+            $_SESSION['flash_error'] = 'Correo o contraseña incorrectos.';
+            $this->redirect('login');
+            return;
         }
 
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        if (strtotime($row['expira_reset'] ?? '1970-01-01') <= time()) {
-            $this->flashAndGo('El enlace ha expirado', 'recuperar');
-        }
+        session_regenerate_id(true);
 
-        require __DIR__ . '/../views/auth/reset_password.php';
+        $_SESSION['id_usuario'] = $usuario['id_usuario'];
+        $_SESSION['correo'] = $usuario['correo'];
+        $_SESSION['rol'] = $usuario['rol'] ?? 'usuario';
+        $_SESSION['nombre_completo'] = ($usuario['nombre_empleado'] ?? 'Usuario') . ' ' . ($usuario['apellido_empleado'] ?? '');
+        
+        $this->redirect('panel');
+
+    } catch (PDOException $e) {
+        error_log("Error de BD en login: " . $e->getMessage());
+        $_SESSION['flash_error'] = 'Ocurrió un error inesperado.';
+        $this.redirect('login');
     }
-
+}
+    /**
+     * Cierra la sesión del usuario.
+     */
     public function logout(): void
     {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
-    // Cerrar sesión y borrar cookies
+        if (session_status() === PHP_SESSION_NONE) session_start();
         session_unset();
         session_destroy();
-        setcookie("correo_guardado", "", time() - 3600, "/");
-
-    // Redirigir directamente al login en public
-        header("Location: http://localhost/proyectomvc_mech/public/index.php?ruta=login");
-        exit;
+        $this->redirect('login');
     }
 
-
-    /* ========= ACCIONES ========= */
-
-    public function procesarLogin(): void
+    /**
+     * Muestra la página/formulario para recuperar contraseña.
+     */
+    public function showRecuperar(): void
     {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
-        $correo = $_POST['correo'] ?? ($_POST['usuario'] ?? '');
-        $password = $_POST['password'] ?? '';
-
-        if ($correo === '' || $password === '') {
-            $this->flashAndGo('Debe ingresar usuario y contraseña', 'login');
-        }
-
-        $conn = Conexion::Conectar();
-        $stmt = $conn->prepare("SELECT id_usuario, correo, password, rol FROM usuarios WHERE correo = :c");
-        $stmt->bindParam(':c', $correo, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() !== 1) {
-            $this->flashAndGo('Usuario no encontrado', 'login');
-        }
-
-        $u = $stmt->fetch(PDO::FETCH_ASSOC);
-        if (!password_verify($password, $u['contraseña'])) {
-            $this->flashAndGo('Contraseña incorrecta', 'login');
-        }
-
-        // ✅ Login correcto: guardar datos en sesión
-        $_SESSION['id_usuario'] = $u['id_usuario'];
-        $_SESSION['correo'] = $u['correo'];
-        $_SESSION['rol'] = $u['rol'] ?? null;
-
-        // ✅ Guardar cookie si marcó "Recordar"
-        if (!empty($_POST['recordar'])) {
-            setcookie("correo_guardado", $correo, time() + (86400 * 30), "/"); // 30 días
-        } else {
-            setcookie("correo_guardado", "", time() - 3600, "/");
-        }
-
-        // ✅ Redirigir al dashboard real
-        header("Location: http://localhost/proyectomvc_mech/dashboard/index.php");
-        exit;
+        $this->render('auth/recuperar', [], 'none');
     }
 
-    public function procesarRecuperar(): void
+    /**
+     * Procesa la solicitud de recuperación de contraseña.
+     */
+    public function processRecuperar(): void
     {
-        $correo = $_POST['correo'] ?? '';
-        if ($correo === '') {
-            $this->flashAndGo('Debe ingresar un correo válido', 'recuperar');
+        if (session_status() === PHP_SESSION_NONE) session_start();
+
+        $correo = trim($_POST['correo'] ?? '');
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+            $_SESSION['flash_error'] = 'Debe ingresar un correo válido.';
+            $this->redirect('recuperar');
+            return;
         }
 
-        $conn = Conexion::Conectar();
-        $stmt = $conn->prepare("SELECT id_usuario FROM usuarios WHERE correo = :c");
-        $stmt->bindParam(':c', $correo, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() !== 1) {
-            $this->flashAndGo('El correo no está registrado en el sistema.', 'recuperar');
-        }
-
-        $token = bin2hex(random_bytes(16));
-        $expira = date("Y-m-d H:i:s", strtotime("+1 hour"));
-
-        $up = $conn->prepare("UPDATE usuarios SET token_reset=:t, expira_reset=:e WHERE correo=:c");
-        $up->bindParam(':t', $token, PDO::PARAM_STR);
-        $up->bindParam(':e', $expira, PDO::PARAM_STR);
-        $up->bindParam(':c', $correo, PDO::PARAM_STR);
-        $up->execute();
-
-        $link = "http://localhost/proyectomvc_mech/public/index.php?ruta=auth&accion=mostrarReset&token={$token}";
-
-        $mail = new PHPMailer(true);
         try {
-            $mail->isSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'mechanixtallerauto@gmail.com';
-            $mail->Password = 'bhvb ovrn kupk mdyg'; // ⚠️ app password
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = 587;
+            $conn = Conexion::Conectar();
+            $stmt = $conn->prepare("SELECT id_usuario FROM usuarios WHERE correo = :correo");
+            $stmt->execute([':correo' => $correo]);
 
-            $mail->setFrom('mechanixtallerauto@gmail.com', 'Mechanix');
+            if ($stmt->rowCount() !== 1) {
+                $_SESSION['flash_success'] = 'Si el correo está registrado, recibirás instrucciones.';
+                $this->redirect('login');
+                return;
+            }
+            
+            $token = bin2hex(random_bytes(32));
+            $expira = date("Y-m-d H:i:s", strtotime("+1 hour"));
+
+            $up = $conn->prepare("UPDATE usuarios SET token_reset = :token, expira_reset = :expira WHERE correo = :correo");
+            $up->execute([':token' => $token, ':expira' => $expira, ':correo' => $correo]);
+
+            $link = BASE_URL . "reset-password/{$token}";
+
+            $mail = new PHPMailer(true);
+            
+            $mail->isSMTP();
+            $mail->Host = $_ENV['SMTP_HOST'];
+            $mail->SMTPAuth = true;
+            $mail->Username = $_ENV['SMTP_USER'];
+            $mail->Password = $_ENV['SMTP_PASS'];
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+            $mail->Port = $_ENV['SMTP_PORT'];
+            $mail->CharSet = 'UTF-8';
+
+            $mail->setFrom($_ENV['SMTP_USER'], 'Soporte Mechanix');
             $mail->addAddress($correo);
 
             $mail->isHTML(true);
-            $mail->Subject = "Recuperación de contraseña - Mechanix";
-            $mail->Body = "
-                <h3>Recuperación de contraseña</h3>
-                <p>Haz clic en el siguiente enlace para restablecer tu contraseña:</p>
-                <p><a href='{$link}'>{$link}</a></p>
-                <p>Este enlace expira en 1 hora.</p>
-            ";
+            $mail->Subject = "Recuperación de contraseña";
+            $mail->Body = "<h3>Recuperación de contraseña</h3><p>Haz clic en el siguiente enlace para restablecer tu contraseña:</p><p><a href='{$link}'>Restablecer Contraseña</a></p><p>Este enlace expira en 1 hora.</p>";
 
             $mail->send();
-            $this->flashAndGo('Se ha enviado un correo con instrucciones para restablecer tu contraseña.', 'login');
+            $_SESSION['flash_success'] = 'Si el correo está registrado, recibirás instrucciones.';
+            $this->redirect('login');
+
         } catch (Exception $e) {
-            $this->flashAndGo('No se pudo enviar el correo. Intenta más tarde.', 'recuperar');
+            error_log("Error al enviar correo de recuperación: " . $e->getMessage());
+            $_SESSION['flash_error'] = 'No se pudo enviar el correo. Intenta más tarde.';
+            $this->redirect('recuperar');
         }
     }
-
-    public function procesarReset(): void
-    {
-        $token = $_POST['token'] ?? '';
-        $password = $_POST['password'] ?? '';
-        $confirmar = $_POST['confirmar'] ?? '';
-
-        if ($token === '' || $password === '' || $confirmar === '') {
-            $this->flashAndGo('Datos inválidos', 'login');
-        }
-
-        if ($password !== $confirmar) {
-            echo "<script>alert('Las contraseñas no coinciden'); window.location='index.php?ruta=reset_password&token={$token}';</script>";
-            exit;
-        }
-
-        $conn = Conexion::Conectar();
-        $stmt = $conn->prepare("SELECT id_usuario, expira_reset FROM usuarios WHERE token_reset = :t");
-        $stmt->bindParam(':t', $token, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() !== 1) {
-            $this->flashAndGo('Token inválido', 'recuperar');
-        }
-
-        $u = $stmt->fetch(PDO::FETCH_ASSOC);
-        if (strtotime($u['expira_reset'] ?? '1970-01-01') <= time()) {
-            $this->flashAndGo('El enlace ha expirado', 'recuperar');
-        }
-
-        $hash = password_hash($password, PASSWORD_BCRYPT);
-        $up = $conn->prepare("UPDATE usuarios SET password=:p, token_reset=NULL, expira_reset=NULL WHERE id_usuario=:id");
-        $up->bindParam(':p', $hash, PDO::PARAM_STR);
-        $up->bindParam(':id', $u['id_usuario'], PDO::PARAM_INT);
-        $up->execute();
-
-        $this->flashAndGo('✅ Contraseña actualizada correctamente', 'login');
-    }
-
-    /* ========= UTILIDADES ========= */
-
-    private function flashAndGo(string $mensaje, string $ruta): void
-    {
-        echo "<script>alert('" . addslashes($mensaje) . "'); window.location='index.php?ruta={$ruta}';</script>";
-        exit;
-    }
-}
+}// <-- O la llave que faltaba era esta, la que cierra toda la clase.

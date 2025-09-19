@@ -1,0 +1,22 @@
+# -------------------------------------------------
+# CONFIGURACIÓN PERMANENTE DE TU APLICACIÓN
+# -------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    DirectoryIndex index.php
+
+    # 🔒 Forzar HTTPS (redirección de HTTP a HTTPS)
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 🔁 Regla 1: Redirigir peticiones directas a index.php hacia la URL raíz
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/index\.php [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    # 📌 Regla 2: Si la petición NO es para un archivo o directorio existente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # ...redirige la petición a index.php para que el router de PHP la maneje
+    RewriteRule ^(.*)$ index.php [L,QSA]
+</IfModule>

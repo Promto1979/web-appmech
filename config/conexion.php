@@ -45,7 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             // Contraseña con password_hash()
             if (password_verify($clave, $user["password"])) {
                 session_start();
-                $_SESSION["usuario_id"] = $user["id_"];
+                $_SESSION["usuario_id"] = $user["id_usuario"];
                 $_SESSION["correo"] = $user["correo"];
                 $_SESSION["rol"] = $user["rol"];
                 header("Location: dashboard.php");

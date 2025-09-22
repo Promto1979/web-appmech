@@ -10,7 +10,7 @@ class Cotizacion {
      */
     public static function all() {
         $db = Conexion::Conectar();
-        $sql = "SELECT coti.*, CONCAT(cli.nombre_cliente, ' ', cli.apellido_cliente) AS cl
+        $sql = "SELECT coti.*, CONCAT(cli.nombre_cliente, ' ', cli.apellido_cliente) AS cliente_nombre
                 FROM cotizaciones coti
                 LEFT JOIN clientes cli ON coti.id_cliente = cli.id_cliente
                 ORDER BY coti.fecha_creacion DESC";

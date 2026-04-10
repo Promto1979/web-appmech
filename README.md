@@ -2,7 +2,7 @@
 
 ### Sistema Integral de Gestión para Talleres Automotrices
 
-**Mechanix-Sistem** es una solución robusta desarrollada por **Paramo Labs** para digitalizar y optimizar el flujo de trabajo en talleres mecánicos. Desde la recepción del vehículo hasta la entrega final, el sistema centraliza la información para mejorar la transparencia y la eficiencia operativa.
+**Mechanix-System** es una solución robusta desarrollada por **Paramo Labs** para digitalizar y optimizar el flujo de trabajo en talleres mecánicos. Desde la recepción del vehículo hasta la entrega final, el sistema centraliza la información para mejorar la transparencia y la eficiencia operativa.
 
 ---
 
@@ -18,11 +18,11 @@
 
 ## 🛠️ Stack Tecnológico
 
-Este proyecto utiliza tecnologías modernas para garantizar velocidad y escalabilidad:
+Este sistema fue construido con tecnologías eficientes para una gestión rápida y segura:
 
-* **Frontend:** ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
-* **Backend:** ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) (o ajusta según lo que estés usando en este repo).
-* **Base de Datos:** PostgreSQL / MySQL.
+* **Lenguaje:** ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+* **Frontend:** ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white) (Diseño responsivo y profesional)
+* **Base de Datos:** ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 
 ---
 

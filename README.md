@@ -30,4 +30,4 @@ Este sistema fue construido con tecnologías eficientes para una gestión rápid
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/Promto1979/Mechanix-Sistem.git](https://github.com/Promto1979/Mechanix-Sistem.git)
+   git clone [https://github.com/Promto1979/Mechanix-System.git](https://github.com/Promto1979/Mechanix-System.git)

@@ -1,4 +1,4 @@
-# 🛠️ Mechanix-Sistem
+# 🛠️ Mechanix-System
 
 ### Sistema Integral de Gestión para Talleres Automotrices
 
